@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日日好極細豆腐砂 — 讓每天都清新如初</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #F4A7B9;
+    --pink-light: #FDE8EE;
+    --pink-deep: #E07A98;
+    --pink-btn: #E8698A;
+    --cream: #FDF8F4;
+    --warm: #F9EFE6;
+    --sand: #E8D5B7;
+    --text-dark: #2D1F1F;
+    --text-mid: #5A4040;
+    --text-soft: #9A7878;
+    --white: #FFFFFF;
+    --radius: 24px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--pink-light) 0%, var(--cream) 55%, var(--warm) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(244,167,185,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(232,213,183,0.5) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(44px, 10vw, 80px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    text-align: center;
+    color: var(--text-dark);
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+
+  .hero-title span {
+    color: var(--pink-deep);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 3vw, 18px);
+    color: var(--text-mid);
+    text-align: center;
+    max-width: 480px;
+    line-height: 1.75;
+    margin-top: 20px;
+    font-weight: 300;
+    animation: fadeDown 0.7s 0.2s ease both;
+  }
+
+  .hero-img-wrap {
+    margin: 48px 0 40px;
+    position: relative;
+    z-index: 1;
+    animation: floatUp 0.9s 0.3s ease both;
+  }
+
+  .hero-img-wrap img {
+    width: min(300px, 72vw);
+    filter: drop-shadow(0 32px 48px rgba(180,100,130,0.18));
+    transition: transform 0.4s ease;
+  }
+
+  .hero-img-wrap img:hover { transform: scale(1.03) rotate(-1deg); }
+
+  .hero-tags {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 0.7s 0.4s ease both;
+  }
+
+  .hero-tag {
+    background: var(--white);
+    border: 1.5px solid var(--pink);
+    color: var(--pink-deep);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-cta {
+    margin-top: 36px;
+    animation: fadeDown 0.7s 0.5s ease both;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink-btn) 0%, var(--pink-deep) 100%);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 500;
+    padding: 16px 44px;
+    border-radius: 999px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 28px rgba(224,122,152,0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(224,122,152,0.45);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--pink-deep);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 36px;
+    border-radius: 999px;
+    text-decoration: none;
+    border: 2px solid var(--pink);
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: var(--pink-light);
+    transform: translateY(-2px);
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 24px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--pink-deep);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+  }
+
+  .section-desc {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text-mid);
+    max-width: 560px;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* ── HIGHLIGHTS ── */
+  .highlights {
+    background: var(--white);
+  }
+
+  .highlights-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .highlight-card {
+    background: linear-gradient(145deg, var(--pink-light), var(--warm));
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .highlight-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(224,122,152,0.15);
+  }
+
+  .highlight-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: rgba(244,167,185,0.2);
+    border-radius: 50%;
+  }
+
+  .highlight-icon {
+    font-size: 36px;
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  .highlight-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+
+  .highlight-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-mid);
+  }
+
+  .highlight-tag {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-top: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── WHO IS IT FOR ── */
+  .for-whom {
+    background: linear-gradient(135deg, var(--warm) 0%, var(--pink-light) 100%);
+  }
+
+  .for-whom-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .for-whom-list {
+    list-style: none;
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .for-whom-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-mid);
+  }
+
+  .for-whom-list li .check {
+    width: 26px; height: 26px;
+    background: var(--pink);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .for-whom-visual {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 12px 48px rgba(180,100,130,0.1);
+  }
+
+  .for-whom-visual .big-emoji {
+    font-size: 72px;
+    margin-bottom: 16px;
+    display: block;
+    animation: gentleBounce 3s ease-in-out infinite;
+  }
+
+  .for-whom-visual p {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.5;
+  }
+
+  .for-whom-visual small {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* ── SCENARIOS ── */
+  .scenarios {
+    background: var(--white);
+  }
+
+  .scenarios-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .scenario-card {
+    border: 1.5px solid var(--sand);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+    background: var(--cream);
+  }
+
+  .scenario-card:hover {
+    border-color: var(--pink);
+    background: var(--pink-light);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(244,167,185,0.2);
+  }
+
+  .scenario-emoji { font-size: 40px; margin-bottom: 16px; display: block; }
+
+  .scenario-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+
+  .scenario-desc {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-soft);
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: linear-gradient(135deg, var(--pink-deep) 0%, var(--pink-btn) 100%);
+    padding: 52px 24px;
+  }
+
+  .stats-inner {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(36px, 8vw, 56px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── FAQ ── */
+  .faq { background: var(--cream); }
+
+  .faq-header { text-align: center; margin-bottom: 48px; }
+
+  .faq-list {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .faq-item {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--sand);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .faq-item:hover { border-color: var(--pink); }
+
+  .faq-q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-align: left;
+    gap: 16px;
+  }
+
+  .faq-q .arrow {
+    width: 24px; height: 24px;
+    background: var(--pink-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--pink-deep);
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background 0.2s;
+  }
+
+  .faq-item.open .faq-q .arrow {
+    transform: rotate(180deg);
+    background: var(--pink);
+    color: var(--white);
+  }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--text-mid);
+    padding: 0 24px;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding: 0 24px 20px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(160deg, var(--pink-light) 0%, var(--warm) 100%);
+    text-align: center;
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '🐱';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.06;
+    top: -20px; right: -20px;
+    pointer-events: none;
+  }
+
+  .cta-section::after {
+    content: '✨';
+    position: absolute;
+    font-size: 160px;
+    opacity: 0.06;
+    bottom: -20px; left: -20px;
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+  }
+
+  .cta-title span { color: var(--pink-deep); }
+
+  .cta-sub {
+    font-size: 15px;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  footer span { color: var(--pink); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes gentleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    section { padding: 60px 20px; }
+
+    .for-whom-inner {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .for-whom-visual { order: -1; }
+
+    .stats-inner { gap: 32px; }
+
+    .stat-num { font-size: 40px; }
+
+    .cta-buttons { flex-direction: column; align-items: center; }
+
+    .highlights-grid { grid-template-columns: 1fr; }
+
+    .scenarios-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 400px) {
+    .scenarios-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <span class="hero-badge">🐾 專為愛貓家庭設計</span>
+  <h1 class="hero-title">日日好，<br><span>日日清新</span></h1>
+  <p class="hero-sub">讓極細豆腐砂守護你與毛孩的每一天。<br>低粉塵、快凝結、強效除臭，就是這麼簡單。</p>
+  <div class="hero-img-wrap">
+    <img src="影像.png" alt="日日好極細豆腐砂" onerror="this.style.fontSize='80px';this.style.background='none';this.outerHTML='<div style=\'font-size:80px;text-align:center\'>🐱</div>'">
+  </div>
+  <div class="hero-tags">
+    <span class="hero-tag">💨 強力除臭</span>
+    <span class="hero-tag">🌿 極細顆粒</span>
+    <span class="hero-tag">☁️ 超低粉塵</span>
+    <span class="hero-tag">🫧 白茶香調</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#buy" class="btn-primary">立即購買 →</a>
+  </div>
+</section>
+
+<!-- ── HIGHLIGHTS ── -->
+<section class="highlights">
+  <div class="container">
+    <div class="highlights-header reveal">
+      <span class="section-label">Product Highlights</span>
+      <h2 class="section-title">為什麼貓奴都在用它？</h2>
+      <p class="section-desc">不只是貓砂，是讓你少一點煩惱、多一點陪伴的日常守護者。</p>
+    </div>
+    <div class="highlights-grid">
+      <div class="highlight-card reveal">
+        <span class="highlight-icon">🧪</span>
+        <div class="highlight-title">獨家專利抑菌配方</div>
+        <p class="highlight-desc">從源頭壓制氨氣與細菌滋生，臭味消失不是靠香精遮蓋，而是真正抑制。開窗通風？那只是加分。</p>
+        <span class="highlight-tag">PATENT</span>
+      </div>
+      <div class="highlight-card reveal" style="transition-delay:0.1s">
+        <span class="highlight-icon">⚡</span>
+        <div class="highlight-title">1.5mm 快速凝結</div>
+        <p class="highlight-desc">超細顆粒接觸水分後，1.5秒內快速成團，清理時完整撈起，不殘留、不鬆散，讓你鏟貓砂比滑手機還輕鬆。</p>
+        <span class="highlight-tag">ULTRA FINE</span>
+      </div>
+      <div class="highlight-card reveal" style="transition-delay:0.2s">
+        <span class="highlight-icon">🌬️</span>
+        <div class="highlight-title">超低粉塵配方</div>
+        <p class="highlight-desc">呼吸道敏感的貓咪與飼主都能安心。倒砂時沒有嗆鼻白霧，貓咪挖砂時不再灰頭土臉。</p>
+        <span class="highlight-tag">LOW DUST</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO ── -->
+<section class="for-whom">
+  <div class="container">
+    <div class="for-whom-inner">
+      <div class="reveal">
+        <span class="section-label">For Whom</span>
+        <h2 class="section-title">這款貓砂，<br>特別適合你</h2>
+        <ul class="for-whom-list">
+          <li><span class="check">✓</span> <span>家裡有小朋友或銀髮長輩，擔心貓砂粉塵影響呼吸健康</span></li>
+          <li><span class="check">✓</span> <span>貓咪有挑剔的腳感需求，不愛太粗顆粒的貓砂</span></li>
+          <li><span class="check">✓</span> <span>居家空間較小，特別在意貓廁所附近的異味問題</span></li>
+          <li><span class="check">✓</span> <span>養了多隻貓，需要能撐住高頻使用的強效貓砂</span></li>
+          <li><span class="check">✓</span> <span>想讓家裡隨時都聞起來清新，不想讓訪客察覺有養貓</span></li>
+        </ul>
+      </div>
+      <div class="for-whom-visual reveal" style="transition-delay:0.15s">
+        <span class="big-emoji">😸</span>
+        <p>「終於找到<br>不讓我皺眉的貓砂了」</p>
+        <small>貓奴們最常說的一句話 ♡<br>清潔次數減少，陪伴時間增加</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num">1.5<small style="font-size:0.5em">mm</small></div>
+      <div class="stat-label">超細顆粒直徑</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <div class="stat-num">7L</div>
+      <div class="stat-label">每包容量</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <div class="stat-num">99<small style="font-size:0.5em">%</small></div>
+      <div class="stat-label">粉塵大幅降低</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <div class="stat-num">2.8<small style="font-size:0.5em">kg</small></div>
+      <div class="stat-label">豆腐砂淨重</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCENARIOS ── -->
+<section class="scenarios">
+  <div class="container">
+    <div class="scenarios-header reveal">
+      <span class="section-label">Use Scenarios</span>
+      <h2 class="section-title">日常中的每一刻，<br>牠都值得最好的</h2>
+    </div>
+    <div class="scenarios-grid">
+      <div class="scenario-card reveal">
+        <span class="scenario-emoji">🏠</span>
+        <div class="scenario-title">小坪數套房</div>
+        <p class="scenario-desc">空間有限更需要強效除臭，讓客廳、貓廁所和你的臥室都一樣清爽。</p>
+      </div>
+      <div class="scenario-card reveal" style="transition-delay:0.1s">
+        <span class="scenario-emoji">👨‍👩‍👧</span>
+        <div class="scenario-title">有孩子的家</div>
+        <p class="scenario-desc">低粉塵配方保護寶貝與貓咪的呼吸道，玩在一起更放心。</p>
+      </div>
+      <div class="scenario-card reveal" style="transition-delay:0.2s">
+        <span class="scenario-emoji">🐈🐈</span>
+        <div class="scenario-title">多貓家庭</div>
+        <p class="scenario-desc">快速凝結 × 強力抑菌，應付多隻貓咪輪番使用也完全不手軟。</p>
+      </div>
+      <div class="scenario-card reveal" style="transition-delay:0.3s">
+        <span class="scenario-emoji">🎉</span>
+        <div class="scenario-title">有客人來訪</div>
+        <p class="scenario-desc">朋友一進門，你最怕的那句「你家好像有養貓」從此成為歷史。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq">
+  <div class="container">
+    <div class="faq-header reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">你可能想問的問題</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          豆腐砂跟礦物砂有什麼不同？
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">豆腐砂由天然豆腐渣製成，重量更輕、粉塵更少，而且可以直接沖廁所（確認當地管線允許後），對環境比較友善。礦物砂雖然重，但有些貓咪習慣了重顆粒感會比較挑剔。日日好的極細顆粒設計，讓大多數貓咪都能順利接受。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          換砂時貓咪抗拒怎麼辦？
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">建議採漸進式替換：先將日日好與舊貓砂混合（約3:7），讓貓咪先熟悉氣味，一週內逐漸增加新砂比例至全換。白茶香調淡雅不刺激，大多數貓咪適應速度很快。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          7L 大概可以用多久？
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">單貓家庭約可使用 3-4 週；多貓家庭依使用頻率約 2-3 週。快速凝結的特性讓你可以精準清除，每次只丟掉髒的部分，砂的消耗量比一般貓砂更省。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          白茶香味很重嗎？會影響貓咪嗎？
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">白茶香調屬於淡雅質感香，對人來說是清新舒適的感受，不像薰衣草或薄荷那麼濃郁。貓咪嗅覺敏感，我們刻意將香氣設定在輕柔範圍，兼顧貓咪舒適度與家中空氣品質。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          可以沖入馬桶嗎？
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">日日好豆腐砂可生物降解，少量沖廁是可行的，但建議每次沖入量不超過一湯匙，避免堵塞管線。若家中管路較舊，建議以垃圾袋包好後丟棄，安全第一。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="buy">
+  <div class="container">
+    <h2 class="cta-title reveal">讓每天都<br><span>清新如初</span></h2>
+    <p class="cta-sub reveal" style="transition-delay:0.1s">和你的毛孩一起，從今天開始享受真正無負擔的日常。<br>日日好，日日清新。</p>
+    <div class="cta-buttons reveal" style="transition-delay:0.2s">
+      <a href="#" class="btn-primary">🛒 立即選購</a>
+      <a href="#" class="btn-secondary">了解更多</a>
+    </div>
+    <p class="cta-note reveal" style="transition-delay:0.3s">✦ 滿額免運　✦ 安全包裝　✦ 7天滿意保證</p>
+  </div>
+</section>
+
+<footer>
+  © 2025 日日好極細豆腐砂｜專為 <span>🐱</span> 與愛牠的你打造
+</footer>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
